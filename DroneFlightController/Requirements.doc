@@ -1,0 +1,120 @@
+📄 1. REQUIREMENTS DOCUMENT
+Software-in-the-Loop Drone Flight Controller Simulation Platform
+
+1. Project Overview
+1.1 Purpose
+The purpose of this project is to develop a virtual drone simulation environment that allows users to design, test, and evaluate custom flight control algorithms without using any physical hardware.
+The simulator will model drone dynamics, sensors, and actuator behavior, and will provide a software interface for integrating user-defined controllers.
+
+1.2 Scope
+The system will simulate:
+Drone rigid body dynamics
+Sensor measurements with noise
+Motor thrust response
+Environment disturbances (optional)
+Controller execution in real time
+Data logging and visualization
+The simulator will support testing of:
+PID controllers
+Model-based controllers
+Adaptive controllers
+Reinforcement learning policies
+Custom research algorithms
+
+1.3 Definitions
+
+
+2. Functional Requirements
+2.1 Simulation Engine
+The system shall:
+simulate drone motion in 3D space
+update physics at fixed timestep
+integrate forces and torques
+maintain full 6-DOF state:
+position
+velocity
+orientation
+angular velocity
+
+2.2 Sensor Simulation
+The system shall generate realistic sensor measurements:
+IMU (gyro + accelerometer)
+optional GPS
+optional barometer
+optional magnetometer
+Sensor output shall include noise and bias.
+
+2.3 Controller Integration
+The system shall allow users to:
+implement custom controllers in software
+receive sensor data each timestep
+output motor commands
+run without physical controller hardware
+Controller execution shall be fully programmatic.
+
+2.4 Motor and Actuator Model
+The system shall:
+convert controller output to motor thrust
+apply actuator limits
+simulate response delay (optional)
+
+2.5 Environment Model
+The simulator shall support:
+gravity
+aerodynamic drag
+optional wind disturbance
+
+2.6 Data Logging
+The system shall record:
+time
+drone position
+orientation
+sensor readings
+motor commands
+Data shall be stored in CSV format.
+
+2.7 Visualization
+The system shall provide:
+trajectory visualization
+orientation plotting
+offline analysis support
+
+3. Non-Functional Requirements
+3.1 Performance
+real-time or faster-than-real-time simulation
+deterministic timestep integration
+3.2 Modularity
+System components must be independent:
+physics
+sensors
+controller
+environment
+logging
+3.3 Extensibility
+System must allow easy addition of:
+new controllers
+new sensors
+new drone models
+3.4 Accuracy
+Simulation must maintain physically consistent dynamics.
+
+4. System Inputs and Outputs
+Inputs
+controller algorithm
+simulation duration
+initial drone state
+Outputs
+motor commands
+drone state trajectory
+sensor logs
+visualization data
+
+5. Assumptions and Constraints
+quadrotor configuration
+rigid body dynamics
+small angle assumption not required
+fixed timestep simulation
+
+6. Success Criteria
+The system is considered complete when:
+✔ user can plug in custom controller✔ drone responds to controller commands✔ simulation runs stably✔ full state logged✔ trajectory visualizable

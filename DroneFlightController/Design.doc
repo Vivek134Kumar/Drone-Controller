@@ -1,0 +1,235 @@
+📄 2. DESIGN DOCUMENT
+System Architecture and Implementation Plan
+1. Design Goals
+
+modular SITL architecture
+
+controller-agnostic simulator
+
+deterministic physics update
+
+realistic sensor modeling
+
+extensible software structure
+
+2. High-Level Architecture
+
+System pipeline:
+
+True Drone State
+      ↓
+Sensor Models
+      ↓
+Controller Algorithm
+      ↓
+Motor Commands
+      ↓
+Physics Integrator
+      ↓
+Updated Drone State
+
+This loop repeats at fixed timestep.
+
+3. Software Modules
+3.1 Physics Engine
+
+Responsibilities
+
+rigid body dynamics
+
+force and torque computation
+
+numerical integration
+
+State Vector
+
+position (x,y,z)
+velocity (vx,vy,vz)
+orientation (roll,pitch,yaw or quaternion)
+angular velocity (wx,wy,wz)
+
+Dynamics
+
+Translational motion:
+
+F = m a
+
+Rotational motion:
+
+τ = I α
+
+Integration method:
+
+Euler or RK4
+
+3.2 Sensor Simulation Module
+
+Generates measurements from true state.
+
+Example models:
+
+Gyroscope:
+
+ω_measured = ω_true + noise + bias
+
+Accelerometer:
+
+a_measured = body_acceleration + gravity + noise
+3.3 Controller Interface
+
+Abstract class defining controller contract.
+
+update(sensor_data, dt) → motor_commands
+
+Simulator calls controller every timestep.
+
+Controller must not access true state.
+
+3.4 Motor Mixer
+
+Maps control signals to individual motor thrusts.
+
+For quadrotor:
+
+roll control → differential left/right thrust
+
+pitch control → differential front/back thrust
+
+yaw control → torque imbalance
+
+3.5 Simulation Engine
+
+Main orchestrator.
+
+Per timestep:
+
+read sensor data
+
+call controller
+
+compute motor forces
+
+integrate physics
+
+log data
+
+3.6 Logging System
+
+Stores:
+
+time
+
+position
+
+orientation
+
+sensor values
+
+motor outputs
+
+CSV format for external analysis.
+
+3.7 Visualization Module
+
+Offline plotting:
+
+3D trajectory
+
+orientation vs time
+
+control signals
+
+4. Data Flow
+Physics → Sensors → Controller → Mixer → Physics
+
+Closed loop control.
+
+5. Class Structure
+DroneState
+PhysicsEngine
+SensorModel
+FlightController (abstract)
+PIDController / CustomController
+MotorMixer
+SimulationLoop
+Logger
+Visualizer
+6. Simulation Algorithm
+initialize state
+initialize controller
+
+for t = 0 to T step dt:
+
+    sensor_data = sensor_model(true_state)
+
+    motor_cmd = controller.update(sensor_data, dt)
+
+    forces = motor_mixer(motor_cmd)
+
+    true_state = physics.integrate(forces, dt)
+
+    logger.record(true_state, motor_cmd)
+7. Implementation Technology
+
+Language: C++
+Build system: CMake
+Visualization: Python matplotlib
+Data format: CSV
+
+8. Extensibility Strategy
+
+Future additions:
+
+wind model
+
+collision detection
+
+EKF state estimator
+
+reinforcement learning interface
+
+real-time 3D rendering
+
+hardware-in-the-loop support
+
+9. Testing Strategy
+
+Unit tests:
+
+physics integration
+
+sensor noise model
+
+controller response
+
+stability under disturbances
+
+Integration test:
+
+hover stabilization
+
+step response
+
+trajectory tracking
+
+10. Deployment Structure
+src/
+  physics/
+  sensors/
+  control/
+  simulation/
+  utils/
+  visualization/
+11. Completion Milestones
+
+Physics engine working
+
+Sensor simulation working
+
+Controller interface defined
+
+Closed loop control stable
+
+Data logging verified
+
+Visualization operational

@@ -1,0 +1,50 @@
+[
+{
+  "directory": "/Users/vivekkumar/Documents/DroneFlightController/build",
+  "command": "/usr/bin/c++  -I/Users/vivekkumar/Documents/DroneFlightController/. -std=gnu++17 -arch arm64 -o CMakeFiles/DroneController.dir/main.cpp.o -c /Users/vivekkumar/Documents/DroneFlightController/main.cpp",
+  "file": "/Users/vivekkumar/Documents/DroneFlightController/main.cpp",
+  "output": "CMakeFiles/DroneController.dir/main.cpp.o"
+},
+{
+  "directory": "/Users/vivekkumar/Documents/DroneFlightController/build",
+  "command": "/usr/bin/c++  -I/Users/vivekkumar/Documents/DroneFlightController/. -std=gnu++17 -arch arm64 -o CMakeFiles/DroneController.dir/utils/logger.cpp.o -c /Users/vivekkumar/Documents/DroneFlightController/utils/logger.cpp",
+  "file": "/Users/vivekkumar/Documents/DroneFlightController/utils/logger.cpp",
+  "output": "CMakeFiles/DroneController.dir/utils/logger.cpp.o"
+},
+{
+  "directory": "/Users/vivekkumar/Documents/DroneFlightController/build",
+  "command": "/usr/bin/c++  -I/Users/vivekkumar/Documents/DroneFlightController/. -std=gnu++17 -arch arm64 -o CMakeFiles/DroneController.dir/physics/physics_engine.cpp.o -c /Users/vivekkumar/Documents/DroneFlightController/physics/physics_engine.cpp",
+  "file": "/Users/vivekkumar/Documents/DroneFlightController/physics/physics_engine.cpp",
+  "output": "CMakeFiles/DroneController.dir/physics/physics_engine.cpp.o"
+},
+{
+  "directory": "/Users/vivekkumar/Documents/DroneFlightController/build",
+  "command": "/usr/bin/c++  -I/Users/vivekkumar/Documents/DroneFlightController/. -std=gnu++17 -arch arm64 -o CMakeFiles/DroneController.dir/sensors/imu_simulator.cpp.o -c /Users/vivekkumar/Documents/DroneFlightController/sensors/imu_simulator.cpp",
+  "file": "/Users/vivekkumar/Documents/DroneFlightController/sensors/imu_simulator.cpp",
+  "output": "CMakeFiles/DroneController.dir/sensors/imu_simulator.cpp.o"
+},
+{
+  "directory": "/Users/vivekkumar/Documents/DroneFlightController/build",
+  "command": "/usr/bin/c++  -I/Users/vivekkumar/Documents/DroneFlightController/. -std=gnu++17 -arch arm64 -o CMakeFiles/DroneController.dir/control/pid.cpp.o -c /Users/vivekkumar/Documents/DroneFlightController/control/pid.cpp",
+  "file": "/Users/vivekkumar/Documents/DroneFlightController/control/pid.cpp",
+  "output": "CMakeFiles/DroneController.dir/control/pid.cpp.o"
+},
+{
+  "directory": "/Users/vivekkumar/Documents/DroneFlightController/build",
+  "command": "/usr/bin/c++  -I/Users/vivekkumar/Documents/DroneFlightController/. -std=gnu++17 -arch arm64 -o CMakeFiles/DroneController.dir/control/motor_mixer.cpp.o -c /Users/vivekkumar/Documents/DroneFlightController/control/motor_mixer.cpp",
+  "file": "/Users/vivekkumar/Documents/DroneFlightController/control/motor_mixer.cpp",
+  "output": "CMakeFiles/DroneController.dir/control/motor_mixer.cpp.o"
+},
+{
+  "directory": "/Users/vivekkumar/Documents/DroneFlightController/build",
+  "command": "/usr/bin/c++  -I/Users/vivekkumar/Documents/DroneFlightController/. -std=gnu++17 -arch arm64 -o CMakeFiles/DroneController.dir/control/attitude_controller.cpp.o -c /Users/vivekkumar/Documents/DroneFlightController/control/attitude_controller.cpp",
+  "file": "/Users/vivekkumar/Documents/DroneFlightController/control/attitude_controller.cpp",
+  "output": "CMakeFiles/DroneController.dir/control/attitude_controller.cpp.o"
+},
+{
+  "directory": "/Users/vivekkumar/Documents/DroneFlightController/build",
+  "command": "/usr/bin/c++  -I/Users/vivekkumar/Documents/DroneFlightController/. -std=gnu++17 -arch arm64 -o CMakeFiles/DroneController.dir/simulation/simulation_loop.cpp.o -c /Users/vivekkumar/Documents/DroneFlightController/simulation/simulation_loop.cpp",
+  "file": "/Users/vivekkumar/Documents/DroneFlightController/simulation/simulation_loop.cpp",
+  "output": "CMakeFiles/DroneController.dir/simulation/simulation_loop.cpp.o"
+}
+]
